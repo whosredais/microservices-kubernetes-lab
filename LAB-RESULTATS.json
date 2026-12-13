@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-13T13:33:00.976937+00:00",
+  "context": "codex-micro-k8s",
+  "namespace": "microservices-lab",
+  "initialReplicas": {
+    "user": 2,
+    "product": 2,
+    "order": 2
+  },
+  "productScaling": [
+    2,
+    4,
+    1
+  ],
+  "userAndOrderUidsUnchangedDuringProductScaling": true,
+  "productServiceIpUnchanged": true,
+  "dnsAndRealApplicationCallsVerified": true,
+  "selfHealing": {
+    "deletedName": "user-service-5cdc78969d-4ljnc",
+    "deletedUid": "52d4d67b-9bfc-4f9a-a508-7956e6613235",
+    "replacementName": "user-service-5cdc78969d-l4v9t",
+    "replacementUid": "ce09160d-bf35-4d21-8904-71d969e95fef",
+    "seconds": 24.55,
+    "http": {
+      "successfulRequests": 100,
+      "failedRequests": 0
+    }
+  },
+  "rollingUpdate": {
+    "successfulRequests": 208,
+    "failedRequests": 0
+  },
+  "businessBug": {
+    "httpStatus": 500,
+    "body": {
+      "error": "Internal Server Error",
+      "version": "1.1",
+      "simulation": true
+    },
+    "readiness": {
+      "status": "UP"
+    },
+    "rolloutCompleted": true,
+    "podsReady": 2
+  },
+  "bugAndRollbackTraffic": {
+    "successfulRequests": 192,
+    "failedRequests": 187
+  },
+  "rollbackSeconds": 48.51,
+  "finalReplicas": {
+    "user": 2,
+    "product": 1,
+    "order": 2
+  },
+  "finalUserVersion": "1.0",
+  "probes": [
+    "startup",
+    "liveness",
+    "readiness"
+  ],
+  "gateway": {
+    "kind": "Service NodePort",
+    "nodePort": 30081,
+    "layer7Gateway": false
+  },
+  "registry": "ghcr.io/whosredais/microservices-kubernetes-lab",
+  "imagesPublic": true,
+  "imageBuildRun": "https://github.com/whosredais/microservices-kubernetes-lab/actions/runs/49114802242",
+  "limits": [
+    "Un seul noeud : aucune tolérance à la panne du noeud démontrée.",
+    "Données statiques de démonstration ; aucune base persistante ni authentification.",
+    "Les mesures HTTP ne constituent pas une garantie absolue de disponibilité."
+  ]
+}

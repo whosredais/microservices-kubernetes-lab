@@ -1,0 +1,11 @@
+{
+  "deletedName": "user-service-5cdc78969d-4ljnc",
+  "deletedUid": "52d4d67b-9bfc-4f9a-a508-7956e6613235",
+  "replacementName": "user-service-5cdc78969d-l4v9t",
+  "replacementUid": "ce09160d-bf35-4d21-8904-71d969e95fef",
+  "seconds": 24.55,
+  "http": {
+    "successfulRequests": 100,
+    "failedRequests": 0
+  }
+}

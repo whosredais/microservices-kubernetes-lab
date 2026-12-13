@@ -1,0 +1,88 @@
+MICROSERVICES SPRING BOOT SUR KUBERNETES — RÉVISION
+
+1. Que déployons-nous ?
+Trois applications Java indépendantes : user-service (8081), product-service (8082), order-service (8083). Chacune a son JAR, son image, son Deployment et son Service.
+
+2. Que prouvent les appels ?
+/users/1/overview appelle réellement les Services produit et commande.
+/orders/1001/details appelle réellement les Services utilisateur et produit.
+Un appel depuis un Pod curl prouve un accès réseau ; le test d'une route composée prouve aussi que le code applicatif utilise ces dépendances.
+
+3. Pourquoi un Service ?
+Il fournit une adresse et un nom stables vers des Pods remplaçables. Les clients utilisent le Service plutôt qu'une IP de Pod. Les EndpointSlices identifient les destinations et leur disponibilité.
+
+4. Quels noms DNS ?
+Dans microservices-lab, product-service suffit.
+Nom complet : product-service.microservices-lab.svc.cluster.local.
+Les URLs incluent le port du Service : http://product-service:8082.
+
+5. À quoi servent les labels ?
+Le selector du Deployment correspond aux labels de son template. Le selector du Service choisit les Pods destinataires. Des noms ou ports incohérents entraînent des erreurs de résolution, de connexion ou d'absence d'endpoints.
+
+6. Que contient la ConfigMap ?
+Les URLs publiques internes des trois Services. Ce ne sont pas des secrets. Les identifiants sensibles relèveraient de Secrets ou d'un gestionnaire approprié. Un Secret Kubernetes n'est pas automatiquement un coffre chiffré simplement parce qu'il contient des données encodées en base64.
+
+7. Comment publier les images ?
+Construire les JAR, construire les images, les taguer avec un nom de registre puis les pousser. Ici GitHub Actions publie dans GHCR avec GITHUB_TOKEN et packages: write. Le package est public et les manifestes sont relus anonymement. Les YAML utilisent des digests immuables.
+
+8. Un package GHCR peut-il contenir plusieurs images ?
+Oui, des tags différents peuvent identifier des images différentes. Ici user-1.0, product-1.0 et order-1.0 contiennent des JAR distincts. Les tags user-1.1 et user-1.1-broken servent aux mises à jour. Le regroupement dans un package ne fusionne pas les microservices.
+
+9. Que ferait-on avec un registre privé ?
+Un accès imagePullSecret adapté serait nécessaire dans le namespace. Le token temporaire d'un job GitHub Actions expire et ne constitue pas un accès permanent du cluster. Ne jamais publier des tokens dans Git ou une conversation.
+
+10. Que fait le scaling indépendant ?
+Le nombre de Pods produit passe de 2 à 4 puis à 1. Les Deployments utilisateur et commande gardent leurs Pods. Les clients conservent la même URL produit. Le changement de consigne est rapide, mais la disponibilité des nouveaux Pods ne l'est pas nécessairement.
+
+11. Comment prouver l'indépendance ?
+Comparer les UID des Pods utilisateur et commande avant/après le scaling produit, pas seulement leurs nombres. Vérifier aussi que l'IP du Service produit ne change pas et retester les appels applicatifs.
+
+12. Que prouve le self-healing ?
+Après suppression d'un Pod utilisateur, son ReplicaSet crée un autre objet avec un nouveau nom et un nouvel UID. Deux copies prêtes sont retrouvées. Un redémarrage du conteneur dans le même Pod serait une autre opération, gérée par le kubelet.
+
+13. Liveness et readiness ?
+Readiness : peut-on adresser du trafic à ce Pod ? Un échec le retire des endpoints prêts, sans redémarrer automatiquement le conteneur.
+Liveness : le conteneur doit-il être redémarré ? Des échecs répétés provoquent un redémarrage.
+Startup : laisse du temps au démarrage avant d'activer les deux autres contrôles.
+
+14. Une probe verte prouve-t-elle que toutes les routes métier fonctionnent ?
+Non. La variante défectueuse renvoie réellement HTTP 500 sur /users alors que les probes Actuator restent UP. Un test métier est nécessaire avant de déclarer une version fonctionnelle.
+
+15. Que fait la bonne version 1.1 ?
+Elle ajoute le statut de fidélité gold à Alice. Le test vérifie cette réponse et la version publiée. La variante broken est une image distincte activant explicitement une simulation HTTP 500.
+
+16. Que signifient maxSurge et maxUnavailable ?
+maxSurge: 1 autorise une copie supplémentaire pendant une mise à jour.
+maxUnavailable: 0 évite de réduire volontairement le nombre disponible.
+La readiness, les ressources et l'arrêt gracieux restent importants. Le lab ajoute un preStop de cinq secondes pour laisser le réseau retirer le Pod avant son arrêt.
+
+17. Pourquoi mesurer depuis un Pod vers le Service ?
+Un port-forward s'attache à une seule copie et peut s'arrêter avec elle. Une requête vers le DNS du Service teste le point d'accès stable utilisé par les applications.
+
+18. Le rollback est-il instantané ou automatique ?
+Non. rollout undo est une action explicite et les anciennes images doivent redevenir prêtes. Un HTTP 500 métier ne déclenche pas à lui seul un rollback Kubernetes. Le parcours revient à 1.0 avant le test défectueux puis restaure cette base après le HTTP 500.
+
+19. Un NodePort est-il un vrai API Gateway ?
+Non. user-service-gateway est un Service NodePort fournissant un point d'accès. Il ne fournit pas de routage HTTP par chemins, d'authentification ou de rate limiting. L'agrégation des données est réalisée par user-service, pas par le NodePort.
+
+20. Quel est l'état final ?
+Deux Pods utilisateurs, un produit et deux commandes, soit cinq Pods. Les YAML initiaux conservent replicas: 2 pour reproduire le début. Les réappliquer peut donc changer l'état obtenu par scale.
+
+21. Pourquoi des requests et limits ?
+Les requests interviennent dans le placement et le partage des ressources. Les limits bornent la consommation ; une limite mémoire trop faible peut provoquer OOMKilled et une limite CPU peut ralentir le démarrage. Les valeurs du lab sont adaptées à une petite démonstration, pas à toute production.
+
+22. Quelles limites ?
+Un seul nœud ne garantit pas la disponibilité face à une panne de machine. Les données sont statiques, sans base persistante ni authentification. Les compteurs HTTP sont des observations, pas une garantie absolue. Le test de variante défectueuse inclut des HTTP 500 attendus, qui doivent être comptés et non masqués.
+
+23. Quelles commandes utiles ?
+kubectl get deployments,pods,services -n microservices-lab
+kubectl get endpointslices -n microservices-lab
+kubectl logs -n microservices-lab -l app=user-service
+kubectl describe pod -n microservices-lab NOM
+kubectl get events -n microservices-lab --sort-by=.metadata.creationTimestamp
+kubectl rollout history deployment/user-service -n microservices-lab
+kubectl rollout undo deployment/user-service -n microservices-lab
+Dans ce lab, préciser aussi --context codex-micro-k8s et le kubeconfig du profil.
+
+24. Comment terminer ?
+Arrêter le profil codex-micro-k8s pour libérer la mémoire tout en conservant l'état. Nettoyer le namespace est une action distincte qui retire ses ressources. Ne pas supprimer globalement les images, volumes ou conteneurs d'autres projets.

@@ -1,0 +1,2 @@
+# Uniquement pour régénérer les manifestes à partir des digests publiés.
+PyYAML>=6,<7

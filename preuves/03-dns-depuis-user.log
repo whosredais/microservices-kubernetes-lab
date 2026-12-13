@@ -1,0 +1,16 @@
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	product-service.microservices-lab.svc.cluster.local
+Address: 10.102.20.54
+
+Server:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	order-service.microservices-lab.svc.cluster.local
+Address: 10.99.241.43
+
+{"status":"UP"}
+{"status":"UP"}

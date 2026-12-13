@@ -1,0 +1,69 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Alice",
+      "loyaltyTier": "standard"
+    },
+    {
+      "id": 2,
+      "name": "Bob",
+      "loyaltyTier": "standard"
+    }
+  ],
+  "overview": {
+    "orders": [
+      {
+        "id": 1001,
+        "userId": 1,
+        "productId": 101,
+        "quantity": 2
+      }
+    ],
+    "products": [
+      {
+        "id": 101,
+        "name": "Clavier",
+        "price": 49.9
+      },
+      {
+        "id": 102,
+        "name": "Ecran",
+        "price": 199.9
+      }
+    ],
+    "user": {
+      "id": 1,
+      "name": "Alice",
+      "loyaltyTier": "standard"
+    },
+    "upstreamUrls": {
+      "order": "http://order-service:8083",
+      "product": "http://product-service:8082"
+    }
+  },
+  "orderDetails": {
+    "order": {
+      "id": 1001,
+      "userId": 1,
+      "productId": 101,
+      "quantity": 2
+    },
+    "product": {
+      "id": 101,
+      "name": "Clavier",
+      "price": 49.9
+    },
+    "upstreamUrls": {
+      "user": "http://user-service:8081",
+      "product": "http://product-service:8082"
+    },
+    "user": {
+      "id": 1,
+      "name": "Alice",
+      "loyaltyTier": "standard"
+    }
+  },
+  "allReadiness": "UP",
+  "allHttpStatus": 200
+}

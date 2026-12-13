@@ -1,0 +1,27 @@
+{
+  "user-1.0": {
+    "anonymousAccess": true,
+    "status": 200,
+    "digest": "sha256:90a329cda4e3ee43557f7a04f53b5cf00efb05556c2764a8f183ea9a23413737"
+  },
+  "product-1.0": {
+    "anonymousAccess": true,
+    "status": 200,
+    "digest": "sha256:5682c7fefa7f1aa78ce800c8b09ecec0bbb2479bed702a70c8fd0cc0b9b7b324"
+  },
+  "order-1.0": {
+    "anonymousAccess": true,
+    "status": 200,
+    "digest": "sha256:f1b47ea3021a2f9794b91df29fd5ebcff658e11129cccf12b778c1592570a75d"
+  },
+  "user-1.1": {
+    "anonymousAccess": true,
+    "status": 200,
+    "digest": "sha256:c3b7b619d175e97646dd46980faaa4e4e6f7d760dffb1873e91b0c39ca98f95e"
+  },
+  "user-1.1-broken": {
+    "anonymousAccess": true,
+    "status": 200,
+    "digest": "sha256:12c51ff1e3771b709fea32e4cb9f85ffd9ef325e38d7f28351131f91b84a767c"
+  }
+}

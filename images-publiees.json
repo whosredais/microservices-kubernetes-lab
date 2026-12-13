@@ -1,0 +1,35 @@
+{
+  "repository": "ghcr.io/whosredais/microservices-kubernetes-lab",
+  "images": {
+    "user-1.0": {
+      "tag": "ghcr.io/whosredais/microservices-kubernetes-lab:user-1.0",
+      "digest": "sha256:90a329cda4e3ee43557f7a04f53b5cf00efb05556c2764a8f183ea9a23413737",
+      "platformDigest": "sha256:64be62256f5ed3c5870235c0c079cfd46ff44111a41c2d7f4d15bc0065bcbaae",
+      "image": "ghcr.io/whosredais/microservices-kubernetes-lab:user-1.0@sha256:90a329cda4e3ee43557f7a04f53b5cf00efb05556c2764a8f183ea9a23413737"
+    },
+    "product-1.0": {
+      "tag": "ghcr.io/whosredais/microservices-kubernetes-lab:product-1.0",
+      "digest": "sha256:5682c7fefa7f1aa78ce800c8b09ecec0bbb2479bed702a70c8fd0cc0b9b7b324",
+      "platformDigest": "sha256:f403d965cfa75ee47d451a46fd877692fb5b1b16ed2397ed9244337669b60ffd",
+      "image": "ghcr.io/whosredais/microservices-kubernetes-lab:product-1.0@sha256:5682c7fefa7f1aa78ce800c8b09ecec0bbb2479bed702a70c8fd0cc0b9b7b324"
+    },
+    "order-1.0": {
+      "tag": "ghcr.io/whosredais/microservices-kubernetes-lab:order-1.0",
+      "digest": "sha256:f1b47ea3021a2f9794b91df29fd5ebcff658e11129cccf12b778c1592570a75d",
+      "platformDigest": "sha256:99b18ab6daafd7cf09ae16c39136af43e65842be302ec7649215804ca3404108",
+      "image": "ghcr.io/whosredais/microservices-kubernetes-lab:order-1.0@sha256:f1b47ea3021a2f9794b91df29fd5ebcff658e11129cccf12b778c1592570a75d"
+    },
+    "user-1.1": {
+      "tag": "ghcr.io/whosredais/microservices-kubernetes-lab:user-1.1",
+      "digest": "sha256:c3b7b619d175e97646dd46980faaa4e4e6f7d760dffb1873e91b0c39ca98f95e",
+      "platformDigest": "sha256:6b56460ef43d3d40f761aaf8dd51e0d574415631ffabdfb54e02e71fcd5bc42a",
+      "image": "ghcr.io/whosredais/microservices-kubernetes-lab:user-1.1@sha256:c3b7b619d175e97646dd46980faaa4e4e6f7d760dffb1873e91b0c39ca98f95e"
+    },
+    "user-1.1-broken": {
+      "tag": "ghcr.io/whosredais/microservices-kubernetes-lab:user-1.1-broken",
+      "digest": "sha256:12c51ff1e3771b709fea32e4cb9f85ffd9ef325e38d7f28351131f91b84a767c",
+      "platformDigest": "sha256:61667fd11b627b1285649b403fb0b4a1878c194fe529a5b1fba6b4c74e28e3c5",
+      "image": "ghcr.io/whosredais/microservices-kubernetes-lab:user-1.1-broken@sha256:12c51ff1e3771b709fea32e4cb9f85ffd9ef325e38d7f28351131f91b84a767c"
+    }
+  }
+}
