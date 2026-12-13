@@ -1,0 +1,8 @@
+.git/
+.local/
+**/src/
+**/target/*.jar.original
+**/target/classes/
+**/target/test-classes/
+**/target/surefire-reports/
+preuves/

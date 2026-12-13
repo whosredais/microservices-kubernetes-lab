@@ -1,0 +1,7 @@
+**/target/
+.local/
+__pycache__/
+kubeconfig*
+*.zip
+reports/
+preuves-rejeu/

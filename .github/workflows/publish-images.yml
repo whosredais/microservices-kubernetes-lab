@@ -1,0 +1,42 @@
+name: Build and publish microservices
+on:
+  push:
+    branches: [main]
+    paths: ['pom.xml', '*/pom.xml', '*/src/**', 'Dockerfile', 'scripts/build_images.py', 'scripts/test_stack.py', '.github/workflows/publish-images.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          java-version: '17'
+          distribution: temurin
+          cache: maven
+      - name: Build the three services and run unit tests
+        run: mvn -B -ntp clean verify
+      - name: Login to GHCR using the temporary GitHub token
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build, integration-test and publish versioned images
+        run: python3 scripts/build_images.py --repository ghcr.io/${{ github.repository }} --publish
+      - name: Save unit tests and registry evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: images-and-tests-${{ github.run_attempt }}
+          path: |
+            reports/
+            */target/surefire-reports/
